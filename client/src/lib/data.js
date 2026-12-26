@@ -18,7 +18,9 @@ let deadUntil = 0;
 async function api(path, body) {
   if (Date.now() < deadUntil) return null;
   try {
-    const r = await fetch(BASE + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+    // A sleeping free-tier server can take ~1 min to wake: give up after 6s and use the in-browser logic instead.
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), BASE ? 6000 : 15000);
+    const r = await fetch(BASE + path, { signal: ac.signal, ...(body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}) }).finally(() => clearTimeout(tm));
     if (!r.ok && r.status !== 400) { if (r.status === 404 || r.status >= 500) deadUntil = Date.now() + 60000; return null; }
     return { status: r.status, data: await r.json() };
   } catch { deadUntil = Date.now() + 60000; return null; }
