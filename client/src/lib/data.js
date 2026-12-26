@@ -13,12 +13,15 @@ const index = buildIndex(buildChunks(portfolio));
 const INJ = /(ignore (all |previous |the )?(instructions|rules)|system prompt|reveal|act as|jailbreak)/i;
 const ACT = /(send (an )?email|submit|apply (to|for)|delete|publish)/i;
 
+// When no API is reachable (static hosting), stop retrying for a minute so the browser console stays quiet.
+let deadUntil = 0;
 async function api(path, body) {
+  if (Date.now() < deadUntil) return null;
   try {
     const r = await fetch(BASE + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
-    if (!r.ok && r.status !== 400) return null;
+    if (!r.ok && r.status !== 400) { if (r.status === 404 || r.status >= 500) deadUntil = Date.now() + 60000; return null; }
     return { status: r.status, data: await r.json() };
-  } catch { return null; }
+  } catch { deadUntil = Date.now() + 60000; return null; }
 }
 
 export async function askAssistant(question) {
