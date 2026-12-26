@@ -1,3 +1,4 @@
+import ResumeBtn from '../components/ResumeBtn.jsx';
 import React, { useState } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
@@ -66,7 +67,7 @@ export default function About() {
         <p>{P.profile.summary}</p>
         <p>{P.profile.about[2]}</p>
         <div className="cta">
-          <a className="btn primary" href={c.resume.value} download>Resume <Icon n="download" size={14} /></a>
+          <ResumeBtn className="btn primary" />
           <a className="btn" href={c.github.value} target="_blank" rel="noreferrer"><img className="btn-brand" src="/img/brands/github.svg" alt="" />GitHub</a>
           <a className="btn" href={c.linkedin.value} target="_blank" rel="noreferrer"><img className="btn-brand" src="/img/brands/linkedin.png" alt="" />LinkedIn</a>
         </div>

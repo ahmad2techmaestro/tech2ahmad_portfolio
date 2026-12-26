@@ -1,3 +1,4 @@
+import ResumeBtn from './components/ResumeBtn.jsx';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolio as P } from './lib/data.js';
@@ -62,7 +63,7 @@ export default function App() {
           <button className="sbtn" aria-label="Ask"><Icon n="search" size={16} /></button>
           {open && <ul className="sugg" role="listbox">{list.map((s) => <li key={s.k}><button type="button" role="option" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}><Icon n={s.ic} size={15} /><span>{s.label}</span><em className="mono">{s.hint}</em></button></li>)}</ul>}
         </form>
-        <a className="rbtn" href={P.contact.resume.value} download aria-label="Download resume" title="Download resume"><Icon n="download" size={18} /></a>
+        <ResumeBtn icon className="rbtn" />
         <a className="rbtn" href={P.contact.github.value} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><img src="/img/brands/github.svg" alt="" className="rb-gh" /></a>
       </header>
       <nav className="rail" aria-label="Sections">

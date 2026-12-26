@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
+import ResumeBtn from '../components/ResumeBtn.jsx';
 import AIMark from '../components/AIMark.jsx';
 import { Icon, Count, Ring, askAI, tone, Cover } from '../components/ui.jsx';
 
@@ -28,7 +29,7 @@ function HeroCard({ go }) {
       <div className="hc-left"><div className="hc-title"><span>Software Engineer</span><span className="t2">Full Stack AI Developer</span></div></div>
       <div className="hc-right"><span className="hc-kick">Gen AI &amp; Agentic AI Developer</span><b className="hc-h">What I'm building</b>
         <ul className="hc-list"><li>LLM apps with RAG and tool use</li><li>Agentic workflows with LangGraph and MCP</li><li>AI-powered web apps on the MERN stack</li></ul>
-        <div className="cta"><button className="btn primary" onClick={() => go('projects')}>View work</button><a className="btn" href={P.contact.resume.value} download>Resume <Icon n="download" size={14} /></a></div></div>
+        <div className="cta"><button className="btn primary" onClick={() => go('projects')}>View work</button><ResumeBtn className="btn" /></div></div>
     </div>
   );
 }
@@ -55,7 +56,7 @@ export default function Overview({ go }) {
       {kpi.map((k, i) => (
         <motion.button key={k.l} className="card ov-kpi c4" onClick={() => go(k.to)} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 + i * .07 }} whileHover={{ y: -4 }}>
           <span className="ok-ic"><Icon n={k.ic} size={18} /></span>
-          <span className="ok-n"><Count n={k.n} />{k.suffix && <small>{k.suffix}</small>}</span>
+          <span className="ok-n"><Count n={k.n} dec={k.n % 1 ? 1 : 0} />{k.suffix && <small>{k.suffix}</small>}</span>
           <span className="ok-l">{k.l}</span><span className="ok-s">{k.s}</span>
         </motion.button>))}
 
