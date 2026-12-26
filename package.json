@@ -1,0 +1,27 @@
+{
+  "name": "shah-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered MERN portfolio for Shah Ahmad Raza (React + Express + MongoDB + LangGraph + MCP)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "mcp": "npm run mcp -w server",
+    "add-project": "node scripts/add-project.mjs",
+    "check-content": "node scripts/check-content.mjs",
+    "record-demo": "node scripts/record-demo.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

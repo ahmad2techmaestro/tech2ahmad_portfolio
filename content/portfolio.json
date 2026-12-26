@@ -1,0 +1,1476 @@
+{
+  "_readme": "SINGLE SOURCE OF TRUTH. Every item with \"placeholder\": true is NOT verified — replace it with real data (or delete it). The site shows placeholders with a visible 'to be added' tag so nothing fake is presented as fact.",
+  "profile": {
+    "name": "Shah Ahmad Raza",
+    "headline": "Software Engineer | Full Stack AI Developer | Gen AI & Agentic AI Developer",
+    "positioning": "Full Stack Developer | AI Application Developer | Agentic AI Enthusiast",
+    "summary": "B.Tech CSE graduate (2024) and Full Stack AI Developer with industry experience at CitiusTech Healthcare Technology, building MERN applications and AI-powered products — LLM integration, RAG pipelines, tool-calling agents and multi-agent systems.",
+    "about": [
+      "I'm a Computer Science graduate who started with two developer internships (Edunet Foundation × AICTE and NullClass) and then worked as a Full Stack AI Developer at CitiusTech Healthcare Technology from May 2024 to Nov 2026, building React, Node.js and MongoDB applications with LLM-powered features.",
+      "My projects — CivicSight AI, WeatherX, RaahiGo and DevForge, plus MERN apps like Cinema+ and a job board — cover city-ops decision support, real-time data, booking flows and autonomous software-engineering agents.",
+      "I'm based in Abu Dhabi, UAE, and I'm actively looking for Software Engineer, AI Engineer and Full Stack roles in the UAE."
+    ],
+    "location": {
+      "value": "Abu Dhabi, UAE"
+    },
+    "availability": {
+      "status": "Actively looking for roles in the UAE",
+      "badge": "Actively looking for roles in the UAE",
+      "country": "UAE",
+      "roles": "Software Engineer, AI Engineer, Full Stack Developer",
+      "note": "Currently based in Abu Dhabi, UAE and searching for roles in the UAE only."
+    },
+    "role": "Software Engineer | Full Stack AI Developer",
+    "displayName": "SHAH AHMAD RAZA"
+  },
+  "contact": {
+    "email": {
+      "value": "ahmedraza.fs099@gmail.com"
+    },
+    "phone": {
+      "value": "+971 54 700 3045"
+    },
+    "github": {
+      "value": "https://github.com/ahmad2techmaestro"
+    },
+    "linkedin": {
+      "value": "https://www.linkedin.com/in/shah-ahmad-raza-62a72722b"
+    },
+    "resume": {
+      "value": "/resume.pdf"
+    },
+    "whatsapp": {
+      "value": "+91 9120954685"
+    },
+    "instagram": {
+      "value": "https://www.instagram.com/imraza.ahmad"
+    }
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology — Computer Science & Engineering",
+      "institution": "Khwaja Moinuddin Chishti Language University, Lucknow",
+      "period": "2020 – 2024",
+      "details": "CGPA 7.39 / 10",
+      "coursework": [
+        "DBMS",
+        "OOPs",
+        "Computer Networks",
+        "Operating Systems",
+        "DSA",
+        "Web Development",
+        "Software Engineering",
+        "AI & Machine Learning",
+        "System Design"
+      ],
+      "highlights": [
+        "Four-year B.Tech in Computer Science & Engineering",
+        "Core CS: DSA, DBMS, OS, networks, system design",
+        "Elective depth in AI & machine learning"
+      ],
+      "field": "Computer Science & Engineering"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack AI Developer",
+      "company": "CitiusTech Healthcare Technology Private Limited",
+      "period": "May 2024 – Nov 2026",
+      "type": "Industry",
+      "stack": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "LLM integration",
+        "Claude Code",
+        "OpenAI Codex",
+        "Agentic AI",
+        "REST APIs",
+        "Docker",
+        "Git & GitHub",
+        "Postman"
+      ],
+      "bullets": [
+        "Developed full-stack web applications using React.js, Node.js, Express.js and MongoDB.",
+        "Integrated AI capabilities and LLM-powered features into web applications.",
+        "Worked with AI-assisted development tools, including Claude Code and OpenAI Codex, for code generation, debugging, refactoring and development workflows.",
+        "Explored agentic AI architectures, multi-agent workflows, intelligent automation and AI-driven application development.",
+        "Developed and integrated RESTful APIs and backend services.",
+        "Worked with database design, authentication, application integration and backend logic.",
+        "Used Git, GitHub, Postman and Docker for development, API testing, version control and containerization."
+      ],
+      "highlight": 2
+    },
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "NullClass Edtech Pvt. Ltd.",
+      "period": "Aug 2023 – Apr 2024",
+      "type": "Internship",
+      "stack": [
+        "MERN",
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js"
+      ],
+      "bullets": [
+        "Developed a Stack Overflow clone using the MERN stack during an intensive training program.",
+        "Secured a Full Stack Developer internship role post-training, completing 14 tasks under a mentor — focused on code quality, scalable features and user experience."
+      ]
+    },
+    {
+      "role": "Frontend Developer Intern",
+      "company": "Edunet Foundation (with AICTE)",
+      "period": "Dec 2022 – Feb 2023",
+      "type": "Internship",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+      ],
+      "bullets": [
+        "Collaborated with AICTE to build user-friendly front-end interfaces that improved engagement and met educational standards.",
+        "Used HTML, CSS, JavaScript and React to replicate and optimise complex web interfaces for speed, accessibility and cross-browser compatibility."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Software Engineering Virtual Experience",
+      "issuer": "JPMorgan Chase & Co. × Forage",
+      "date": "Nov 4, 2022",
+      "image": "/certs/jpmorgan.png",
+      "skills": [
+        "Stock price data feed",
+        "JPMC frameworks & tools",
+        "Data visualisation"
+      ],
+      "accent": "#7a9bff"
+    },
+    {
+      "name": "Developer Virtual Experience",
+      "issuer": "Accenture × Forage",
+      "date": "Oct 11, 2022",
+      "image": "/certs/accenture.png",
+      "skills": [
+        "Debugging",
+        "Unit testing & UAT",
+        "Cloud migration",
+        "IAM & security"
+      ],
+      "accent": "#a100ff"
+    },
+    {
+      "name": "Software Engineering Virtual Experience",
+      "issuer": "HP × Forage",
+      "date": "Nov 4, 2022",
+      "image": "/certs/hp.png",
+      "skills": [
+        "RESTful web service",
+        "Data upload",
+        "Unit tests"
+      ],
+      "accent": "#4de1ff"
+    },
+    {
+      "name": "Generic Online Training in Cyber Security",
+      "issuer": "MeitY, Government of India (ISEA)",
+      "date": "Sep 8, 2022",
+      "image": "/certs/isea.png",
+      "skills": [
+        "Cyber hygiene practices"
+      ],
+      "accent": "#ffb84d"
+    },
+    {
+      "name": "The Complete Web Developer Course 2.0",
+      "issuer": "Infosys Springboard",
+      "date": "Nov 15, 2022",
+      "image": "/certs/infosys.png",
+      "skills": [
+        "Web development"
+      ],
+      "accent": "#c6ff3d"
+    }
+  ],
+  "timeline": [
+    {
+      "kind": "education",
+      "label": "Began B.Tech in Computer Science & Engineering",
+      "org": "Khwaja Moinuddin Chishti Language University",
+      "period": "2020",
+      "detail": "Core CS: DSA, DBMS, OS, networks, system design, AI & ML.",
+      "tags": [
+        "DSA",
+        "DBMS",
+        "OS",
+        "System Design"
+      ]
+    },
+    {
+      "kind": "learning",
+      "label": "Cyber Security, Accenture, JPMorgan, HP and Infosys programs",
+      "org": "MeitY · Forage · Infosys Springboard",
+      "period": "Sep – Nov 2022",
+      "detail": "Five certifications: secure development, REST services, data feeds, unit testing and web development.",
+      "tags": [
+        "Security",
+        "REST",
+        "Unit testing",
+        "Web dev"
+      ]
+    },
+    {
+      "kind": "work",
+      "label": "Frontend Developer Intern",
+      "org": "Edunet Foundation × AICTE",
+      "period": "Dec 2022 – Feb 2023",
+      "detail": "Built user-friendly interfaces; optimised for speed, accessibility and cross-browser support.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "kind": "work",
+      "label": "Full Stack Developer Intern",
+      "org": "NullClass Edtech Pvt. Ltd.",
+      "period": "Aug 2023 – Apr 2024",
+      "detail": "Built a Stack Overflow clone, then completed 14 mentor-guided tasks on code quality and scalable features.",
+      "tags": [
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js"
+      ]
+    },
+    {
+      "kind": "education",
+      "label": "Graduated — B.Tech CSE",
+      "org": "CGPA 7.39 / 10",
+      "period": "2024",
+      "detail": "Completed the four-year programme.",
+      "tags": []
+    },
+    {
+      "kind": "project",
+      "label": "Built CivicSight, WeatherX, RaahiGo and DevForge",
+      "org": "Four AI-powered full-stack projects",
+      "period": "2026",
+      "detail": "Gen AI, RAG, LangGraph agents and MCP on top of MERN — with tests, Docker and CI. (Dated from the repositories' latest commits.)",
+      "tags": [
+        "LangGraph",
+        "RAG",
+        "MCP",
+        "Docker"
+      ]
+    },
+    {
+      "kind": "work",
+      "label": "Full Stack AI Developer",
+      "org": "CitiusTech Healthcare Technology Private Limited",
+      "period": "May 2024 – Nov 2026",
+      "detail": "Full-stack web applications, LLM-powered features, AI-assisted development with Claude Code and OpenAI Codex, and RESTful backend services.",
+      "tags": [
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "LLM",
+        "Docker"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": [
+        {
+          "name": "HTML",
+          "aliases": [
+            "html5"
+          ]
+        },
+        {
+          "name": "CSS",
+          "aliases": [
+            "css3",
+            "tailwind",
+            "responsive design"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "aliases": [
+            "js",
+            "es6",
+            "javascript",
+            "typescript"
+          ]
+        },
+        {
+          "name": "React",
+          "aliases": [
+            "reactjs",
+            "react.js",
+            "frontend",
+            "redux"
+          ]
+        },
+        {
+          "name": "Tailwind CSS",
+          "aliases": [
+            "tailwindcss"
+          ]
+        }
+      ],
+      "icon": "◧"
+    },
+    {
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Node.js",
+          "aliases": [
+            "node",
+            "nodejs",
+            "backend"
+          ]
+        },
+        {
+          "name": "Express.js",
+          "aliases": [
+            "express",
+            "expressjs",
+            "rest"
+          ]
+        },
+        {
+          "name": "FastAPI",
+          "aliases": [
+            "fastapi"
+          ]
+        },
+        {
+          "name": "Socket.IO",
+          "aliases": [
+            "websocket",
+            "websockets",
+            "real-time",
+            "realtime"
+          ]
+        }
+      ],
+      "icon": "⬢"
+    },
+    {
+      "category": "Database",
+      "items": [
+        {
+          "name": "MongoDB",
+          "aliases": [
+            "mongo",
+            "nosql",
+            "atlas"
+          ]
+        },
+        {
+          "name": "Mongoose",
+          "aliases": [
+            "odm"
+          ]
+        },
+        {
+          "name": "MySQL",
+          "aliases": [
+            "sql",
+            "rdbms"
+          ]
+        },
+        {
+          "name": "Redis",
+          "aliases": [
+            "caching",
+            "cache"
+          ]
+        }
+      ],
+      "icon": "⛁"
+    },
+    {
+      "category": "Programming",
+      "items": [
+        {
+          "name": "JavaScript",
+          "aliases": [
+            "js",
+            "es6"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "aliases": [
+            "ts"
+          ]
+        },
+        {
+          "name": "Java",
+          "aliases": []
+        },
+        {
+          "name": "Python",
+          "aliases": []
+        }
+      ],
+      "icon": "</>"
+    },
+    {
+      "category": "AI / LLM",
+      "items": [
+        {
+          "name": "LLM APIs",
+          "aliases": [
+            "openai",
+            "gemini",
+            "claude",
+            "llm",
+            "genai",
+            "generative ai",
+            "gen ai"
+          ]
+        },
+        {
+          "name": "Prompt Engineering",
+          "aliases": [
+            "prompting",
+            "prompt"
+          ]
+        },
+        {
+          "name": "RAG",
+          "aliases": [
+            "retrieval",
+            "retrieval augmented generation",
+            "embeddings",
+            "vector"
+          ]
+        }
+      ],
+      "icon": "✦"
+    },
+    {
+      "category": "Agentic AI",
+      "items": [
+        {
+          "name": "AI Agents",
+          "aliases": [
+            "agents",
+            "agentic",
+            "autonomous agents"
+          ]
+        },
+        {
+          "name": "Tool Calling",
+          "aliases": [
+            "function calling",
+            "tools"
+          ]
+        },
+        {
+          "name": "MCP",
+          "aliases": [
+            "model context protocol"
+          ]
+        },
+        {
+          "name": "Multi-Agent Systems",
+          "aliases": [
+            "multi-agent",
+            "multi agent",
+            "orchestration"
+          ]
+        }
+      ],
+      "icon": "⚙"
+    },
+    {
+      "category": "AI Frameworks",
+      "items": [
+        {
+          "name": "LangChain",
+          "aliases": [
+            "langchain.js"
+          ]
+        },
+        {
+          "name": "LangGraph",
+          "aliases": [
+            "stategraph"
+          ]
+        },
+        {
+          "name": "OpenAI Agents SDK",
+          "aliases": [
+            "agents sdk"
+          ]
+        }
+      ],
+      "icon": "⛓"
+    },
+    {
+      "category": "DevOps",
+      "items": [
+        {
+          "name": "Git",
+          "aliases": [
+            "version control"
+          ]
+        },
+        {
+          "name": "GitHub",
+          "aliases": [
+            "github actions"
+          ]
+        },
+        {
+          "name": "Docker",
+          "aliases": [
+            "containers",
+            "containerization"
+          ]
+        },
+        {
+          "name": "CI/CD",
+          "aliases": [
+            "ci",
+            "cd",
+            "pipelines",
+            "devops"
+          ]
+        },
+        {
+          "name": "Jira",
+          "aliases": [
+            "agile"
+          ]
+        },
+        {
+          "name": "VS Code",
+          "aliases": []
+        }
+      ],
+      "icon": "∞"
+    },
+    {
+      "category": "Deployment",
+      "items": [
+        {
+          "name": "Render",
+          "aliases": []
+        },
+        {
+          "name": "Netlify",
+          "aliases": [
+            "vercel",
+            "deployment",
+            "hosting"
+          ]
+        }
+      ],
+      "icon": "▲"
+    },
+    {
+      "category": "APIs",
+      "items": [
+        {
+          "name": "REST APIs",
+          "aliases": [
+            "restful",
+            "api",
+            "apis",
+            "rest api"
+          ]
+        },
+        {
+          "name": "Swagger",
+          "aliases": [
+            "openapi"
+          ]
+        },
+        {
+          "name": "Postman",
+          "aliases": [
+            "api testing"
+          ]
+        }
+      ],
+      "icon": "⇄"
+    },
+    {
+      "category": "Core CS",
+      "items": [
+        {
+          "name": "DSA",
+          "aliases": []
+        },
+        {
+          "name": "DBMS",
+          "aliases": []
+        },
+        {
+          "name": "Operating Systems",
+          "aliases": []
+        },
+        {
+          "name": "Computer Networks",
+          "aliases": []
+        },
+        {
+          "name": "OOPs",
+          "aliases": []
+        },
+        {
+          "name": "System Design",
+          "aliases": []
+        }
+      ],
+      "icon": "∑"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "civicsight",
+      "name": "CivicSight AI",
+      "category": "AI",
+      "featured": true,
+      "year": 2026,
+      "accent": "#4de1ff",
+      "tagline": "Infrastructure Monitoring & Decision Support for City Ops",
+      "summary": "A role-based web app for city operations teams that brings asset records, citizen complaints, computer-vision detections, GIS maps, IoT sensor data and forecasting into one place. Predictions and AI output are always labelled, and the app says so when data or an integration is missing instead of guessing.",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind v4",
+        "MapLibre",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "Socket.IO",
+        "Python",
+        "FastAPI",
+        "scikit-learn",
+        "PostGIS",
+        "Docker"
+      ],
+      "links": {
+        "live": {
+          "value": "",
+          "placeholder": true,
+          "note": "Not deployed yet — runs locally with Docker"
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/CivicSight"
+        }
+      },
+      "features": [
+        {
+          "text": "Assets and incidents: inspections, health history, maintenance tasks, SLA tracking and an audit log",
+          "status": "implemented"
+        },
+        {
+          "text": "Public citizen report form with photos and a tracking code — no login needed",
+          "status": "implemented"
+        },
+        {
+          "text": "Computer vision through a pluggable detector with a human review queue",
+          "status": "implemented"
+        },
+        {
+          "text": "PostGIS-backed map with geofences and spatial queries",
+          "status": "implemented"
+        },
+        {
+          "text": "Predictive analytics (health forecasts, incident trends, anomaly detection, geographic risk), each with its method, interval and minimum data requirement",
+          "status": "implemented"
+        },
+        {
+          "text": "Supervised multi-agent investigations — every consequential action needs human approval",
+          "status": "implemented"
+        },
+        {
+          "text": "IoT ingestion with per-device API keys over HTTP plus an optional MQTT bridge",
+          "status": "implemented"
+        },
+        {
+          "text": "JWT with rotating refresh tokens, six RBAC roles, rate limiting and request sanitising",
+          "status": "implemented"
+        },
+        {
+          "text": "Three themes, responsive layout and a Ctrl+K command launcher",
+          "status": "implemented"
+        },
+        {
+          "text": "MFA and email verification (not built yet)",
+          "status": "roadmap"
+        }
+      ],
+      "evidence": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "Redis",
+        "Socket.IO",
+        "Python",
+        "FastAPI",
+        "REST APIs",
+        "Swagger",
+        "LLM APIs",
+        "AI Agents",
+        "Multi-Agent Systems",
+        "Docker",
+        "CI/CD"
+      ],
+      "caseStudy": {
+        "problem": "City operations teams juggle asset records, complaints, sensor feeds and maps in separate tools — and AI output is hard to trust when it hides its method.",
+        "approach": "One role-based app: MongoDB is the source of truth, PostGIS mirrors spatial data, a Python service handles analytics and vision, and agents propose actions that a human must approve. Every prediction states its method, interval and minimum data.",
+        "outcome": "Docker Compose setup, 14 backend test suites plus Python service tests, and CI. Honest limits: no detection weights are bundled, and LLM, embeddings and external data sources have not been exercised against live providers.",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React 19 + Vite UI",
+        "Express + MongoDB API",
+        "Redis / BullMQ jobs",
+        "FastAPI analytics & vision",
+        "PostGIS spatial mirror"
+      ],
+      "cover": "/covers/civicsight.webp",
+      "highlights": [
+        [
+          "28",
+          "API modules"
+        ],
+        [
+          "14",
+          "backend test suites"
+        ],
+        [
+          "6",
+          "RBAC roles"
+        ]
+      ],
+      "video": "/videos/civicsight.mp4",
+      "videoNote": "Screen recording of a local run with the project’s demo seed data (flagged as demo in the app). Map tiles and external data sources were offline."
+    },
+    {
+      "slug": "weatherx",
+      "name": "WeatherX",
+      "tagline": "AI-Powered Weather Intelligence Platform",
+      "summary": "Full-stack MERN weather platform for India — forecasts, air quality and live maps for any town or village, with an AI assistant, LangGraph agent center, RAG research and smart alerts.",
+      "stack": [
+        "React 19",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "Gemini",
+        "LangGraph",
+        "FastAPI",
+        "Tailwind CSS",
+        "Docker"
+      ],
+      "links": {
+        "live": {
+          "value": "https://weatherxlent.netlify.app"
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/WeatherX"
+        }
+      },
+      "features": [
+        {
+          "text": "Live conditions, 72-hour charts and 7/14-day outlook, air quality (CPCB-based) and an interactive weather atlas",
+          "status": "implemented"
+        },
+        {
+          "text": "AI Assistant in English or Hindi, by text or voice — grounded in the real forecast, with cited sources and a built-in rules fallback",
+          "status": "implemented"
+        },
+        {
+          "text": "AI Agent Center: a LangGraph supervisor routes goals to specialist agents (Weather, Intelligence, Air Quality, Travel, Research) and shows its working",
+          "status": "implemented"
+        },
+        {
+          "text": "Weather Research (RAG) over a curated safety guide library, plus assistant memory",
+          "status": "implemented"
+        },
+        {
+          "text": "Smart alerts and automations (heatwave, rain, air, sudden change) via in-app, push, email, SMS or WhatsApp",
+          "status": "implemented"
+        },
+        {
+          "text": "Python FastAPI ML service: anomaly cross-check and classical-CV Sky Check",
+          "status": "implemented"
+        },
+        {
+          "text": "AI analytics and prompt-injection / leak guards; JWT sessions on every data route",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "REST APIs",
+        "LLM APIs",
+        "RAG",
+        "LangGraph",
+        "AI Agents",
+        "Tool Calling",
+        "MCP",
+        "Python",
+        "FastAPI",
+        "Tailwind CSS",
+        "Docker",
+        "JavaScript"
+      ],
+      "caseStudy": {
+        "problem": "Generic weather apps rarely answer practical questions — umbrella or not? when is the air safe for a run? — and ignore small towns and villages.",
+        "approach": "Use real forecast and air-quality models (Open-Meteo, CPCB breakpoints), label every estimate as guidance, and add a grounded AI layer: assistant, LangGraph supervisor, RAG and background alerts, with an optional ML service.",
+        "outcome": "145 server tests plus 19 Python tests, an offline evaluation suite for routing, retrieval and injection detection, and Docker deployment for the whole stack.",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React 19 client",
+        "Express API + JWT",
+        "MongoDB",
+        "LangGraph agents + RAG",
+        "Gemini",
+        "FastAPI ML service"
+      ],
+      "cover": "/covers/weatherx.webp",
+      "highlights": [
+        [
+          "145",
+          "server tests"
+        ],
+        [
+          "19",
+          "Python tests"
+        ],
+        [
+          "5",
+          "specialist agents"
+        ]
+      ],
+      "accent": "#4de1ff",
+      "category": "AI",
+      "featured": true,
+      "year": 2026,
+      "video": "/videos/weatherx.mp4",
+      "videoNote": "Screen recording of a local run. Weather values come from the project’s built-in offline mock service; the live site uses Open-Meteo."
+    },
+    {
+      "slug": "raahigo",
+      "name": "RaahiGo",
+      "tagline": "AI-Powered Smart Travel & Bus Booking Platform",
+      "summary": "MERN bus-booking platform — search buses across 18+ Indian cities, pick seats on a live map, pay with Razorpay, and use an AI travel assistant built on tool calling and a LangGraph workflow.",
+      "stack": [
+        "React 18",
+        "Redux",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "Redis",
+        "Socket.IO",
+        "Razorpay",
+        "Claude API",
+        "LangGraph",
+        "MCP",
+        "Netlify",
+        "Render"
+      ],
+      "links": {
+        "live": {
+          "value": "https://raahigo.netlify.app"
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/RaahiGO"
+        }
+      },
+      "features": [
+        {
+          "text": "Server-side bus search with filters, facets, sorting and pagination",
+          "status": "implemented"
+        },
+        {
+          "text": "Interactive per-date seat map, updated live over Socket.IO",
+          "status": "implemented"
+        },
+        {
+          "text": "Redis atomic seat locking (Lua) with a 10-minute hold — no double-selling",
+          "status": "implemented"
+        },
+        {
+          "text": "Razorpay checkout with server-side pricing and signature verification, plus a sandbox gateway",
+          "status": "implemented"
+        },
+        {
+          "text": "Wallet with ledger, payment-method cashback and tiered cancellation refunds",
+          "status": "implemented"
+        },
+        {
+          "text": "AI assistant with tool calling, BM25 RAG support and a LangGraph multi-agent workflow (works without an API key)",
+          "status": "implemented"
+        },
+        {
+          "text": "Operator insights, demand forecast and an MCP server with three read-only tools",
+          "status": "implemented"
+        },
+        {
+          "text": "Printable boarding pass with QR, JWT auth, protected routes and OpenAPI docs",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "REST APIs",
+        "Swagger",
+        "LLM APIs",
+        "RAG",
+        "LangGraph",
+        "AI Agents",
+        "Tool Calling",
+        "MCP",
+        "Multi-Agent Systems",
+        "Redis",
+        "Socket.IO",
+        "JavaScript"
+      ],
+      "caseStudy": {
+        "problem": "A real booking flow is hard: two people can pay for the same seat at the same time, and AI features must never book or pay on their own.",
+        "approach": "Lock seats atomically in Redis, verify payments on the server, push seat state over Socket.IO, and let AI agents only call validated read-only tools — they never book, pay or cancel.",
+        "outcome": "131 automated checks across three AI phases (76 + 24 + 31), including a real MCP client test; deployed target: Netlify (client) + Render (API).",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React client",
+        "Express REST API",
+        "MongoDB",
+        "Redis seat locks",
+        "Socket.IO",
+        "AI agents (LangGraph + tools)"
+      ],
+      "cover": "/covers/raahigo.webp",
+      "highlights": [
+        [
+          "18+",
+          "cities"
+        ],
+        [
+          "131",
+          "AI test checks"
+        ],
+        [
+          "3",
+          "read-only MCP tools"
+        ]
+      ],
+      "accent": "#ffb84d",
+      "category": "AI",
+      "featured": true,
+      "year": 2026,
+      "video": "/videos/raahigo.mp4",
+      "videoNote": "Screen recording of a local run with seeded sample routes and a test account. Payments were not exercised."
+    },
+    {
+      "slug": "devforge",
+      "name": "DevForge",
+      "tagline": "Autonomous AI Software Engineering Crew",
+      "summary": "An AI engineering crew for GitHub repositories: it indexes a repo, answers with file citations, audits security and runs plan → code → test → review tasks — with human approval gates before anything is pushed.",
+      "stack": [
+        "React 18",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "Express 5",
+        "FastAPI",
+        "Python",
+        "LangGraph",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "MCP",
+        "Docker"
+      ],
+      "links": {
+        "live": {
+          "value": "https://devforget.vercel.app"
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/DevForge"
+        }
+      },
+      "features": [
+        {
+          "text": "Agent crew — Planner, Engineer, QA, Reviewer and Release — on a LangGraph pipeline with live handoffs",
+          "status": "implemented"
+        },
+        {
+          "text": "Human approval gates for plans and diffs; runs resume from a checkpoint after restarts",
+          "status": "implemented"
+        },
+        {
+          "text": "Repo intelligence: hybrid BM25 + embeddings + reranker search, import graph, impact analysis, chat with citations",
+          "status": "implemented"
+        },
+        {
+          "text": "Security Auditor for secrets, injection-prone code, risky dependencies (OSV.dev) and unsafe configs",
+          "status": "implemented"
+        },
+        {
+          "text": "Issue-to-PR autopilot, PR review and CI-failure fix drafts",
+          "status": "implemented"
+        },
+        {
+          "text": "MCP client and server, repo memory, kanban board and run vitals (tokens, cost, tool calls)",
+          "status": "implemented"
+        },
+        {
+          "text": "Sandboxed execution, path confinement, encrypted tokens, audit log and DevForge-Bench (14 tasks)",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "LLM APIs",
+        "RAG",
+        "LangGraph",
+        "LangChain",
+        "AI Agents",
+        "Tool Calling",
+        "MCP",
+        "Multi-Agent Systems",
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Docker",
+        "CI/CD",
+        "Tailwind CSS"
+      ],
+      "caseStudy": {
+        "problem": "One-shot code generation skips planning, testing and review — and nobody wants an agent pushing code unchecked.",
+        "approach": "Model the work as a graph (classify → plan → approval → implement → test/fix → review → approval → PR draft) with sequenced, replayable events, so every handoff is visible and resumable.",
+        "outcome": "CI-ready monorepo with a Python agent service and a TypeScript API. Honest limits: the offline demo model does not solve real tasks — a real model key is required.",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React + TS client",
+        "Express API (BullMQ, WebSocket)",
+        "FastAPI agent service",
+        "LangGraph pipeline",
+        "Sandbox",
+        "MongoDB + Redis"
+      ],
+      "cover": "/covers/devforge.webp",
+      "highlights": [
+        [
+          "5",
+          "agents"
+        ],
+        [
+          "14",
+          "benchmark tasks"
+        ],
+        [
+          "2",
+          "approval gates"
+        ]
+      ],
+      "accent": "#c6ff3d",
+      "category": "AI",
+      "featured": true,
+      "year": 2026,
+      "video": "/videos/devforge.mp4",
+      "videoNote": "Screen recording of a local run on the offline demo model; no model key was configured, so agent output is not shown."
+    },
+    {
+      "slug": "cinema-plus",
+      "name": "Cinema+",
+      "category": "Full-stack",
+      "featured": false,
+      "year": 2024,
+      "accent": "#ffb84d",
+      "tagline": "MERN Movie Ticket Booking Platform",
+      "summary": "A fork of the open-source Cinema + movie-ticket booking app (MERN): customer booking flow, admin dashboard for movies, cinemas and showtimes, and QR-code reservation passes. Studied, run and adapted as hands-on practice with a complete full-stack booking system.",
+      "stack": [
+        "React",
+        "Redux",
+        "Material UI",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "Nodemailer",
+        "QR codes"
+      ],
+      "links": {
+        "live": {
+          "value": "",
+          "placeholder": true
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/Cinema-plus"
+        }
+      },
+      "features": [
+        {
+          "text": "Online ticket booking system",
+          "status": "implemented"
+        },
+        {
+          "text": "Admin dashboard to add, update and delete movies, cinemas, showtimes, reservations and users",
+          "status": "implemented"
+        },
+        {
+          "text": "QR code generated for reservation check-in, exportable as a PDF pass",
+          "status": "implemented"
+        },
+        {
+          "text": "HTML email invitations",
+          "status": "implemented"
+        },
+        {
+          "text": "Dark theme UI",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "React",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "REST APIs"
+      ],
+      "caseStudy": {
+        "problem": "Booking movie tickets online needs a customer flow and an admin back office for movies, cinemas and showtimes.",
+        "approach": "A React/Redux client talks to an Express REST API on MongoDB; each reservation produces a QR pass that can be checked in.",
+        "outcome": "Runs locally; source on GitHub with the original author credited. No live deployment.",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React + Redux client",
+        "Express REST API",
+        "MongoDB",
+        "QR pass & email"
+      ],
+      "cover": "/covers/cinema-plus.webp",
+      "highlights": [
+        [
+          "5",
+          "admin CRUD areas"
+        ],
+        [
+          "MERN",
+          "full stack"
+        ],
+        [
+          "QR",
+          "reservation pass"
+        ]
+      ],
+      "video": "/videos/cinema-plus.mp4",
+      "videoNote": "Screen recording of a local run with sample movies. The cinema seat map could not be recorded in this environment.",
+      "credit": {
+        "text": "Forked from the open-source Cinema + by George Simos (MIT licence). Original author credited; Shah’s changes are in the fork’s commit history.",
+        "url": "https://github.com/GeorgeSimos/cinema-plus"
+      }
+    },
+    {
+      "slug": "job-seeking-app",
+      "name": "Job Seeking App",
+      "category": "Full-stack",
+      "featured": false,
+      "year": 2024,
+      "accent": "#c6ff3d",
+      "tagline": "MERN Job Board for Seekers & Employers",
+      "summary": "A MERN job board with two roles: employers post and manage jobs, job seekers browse listings and apply with a resume, using cookie-based JWT authentication. Built from a public tutorial project as practice with role-specific APIs.",
+      "stack": [
+        "React 18",
+        "Vite",
+        "React Router",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "bcrypt",
+        "Cloudinary"
+      ],
+      "links": {
+        "live": {
+          "value": "",
+          "placeholder": true
+        },
+        "repo": {
+          "value": "https://github.com/ahmad2techmaestro/Job-Seeking-App"
+        }
+      },
+      "features": [
+        {
+          "text": "Two roles — Job Seeker and Employer — with register, login and logout",
+          "status": "implemented"
+        },
+        {
+          "text": "Employers can post, update, delete and list their own jobs",
+          "status": "implemented"
+        },
+        {
+          "text": "Job seekers can browse jobs, view details and apply with a resume upload",
+          "status": "implemented"
+        },
+        {
+          "text": "Employers and seekers each see their applications; seekers can withdraw one",
+          "status": "implemented"
+        },
+        {
+          "text": "Validated models, hashed passwords and protected routes",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "React",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "REST APIs"
+      ],
+      "caseStudy": {
+        "problem": "Hiring needs separate flows for people posting jobs and people applying to them.",
+        "approach": "Role-based REST API with auth middleware, Mongoose schemas for users, jobs and applications, and a React front end with route-level screens.",
+        "outcome": "Runs locally; no live deployment.",
+        "outcomePlaceholder": false
+      },
+      "architecture": [
+        "React + Vite client",
+        "Express REST API",
+        "MongoDB",
+        "Cloudinary resumes"
+      ],
+      "cover": "/covers/job-seeking-app.webp",
+      "highlights": [
+        [
+          "2",
+          "user roles"
+        ],
+        [
+          "3",
+          "API resources"
+        ],
+        [
+          "JWT",
+          "cookie auth"
+        ]
+      ],
+      "video": "/videos/job-seeking-app.mp4",
+      "videoNote": "Screen recording of a local run with sample listings and a test account.",
+      "credit": {
+        "text": "Built following the open-source JobZee MERN job-board tutorial project (CodeWithZeeshu); the footer of the app credits the original.",
+        "url": ""
+      }
+    }
+  ],
+  "aiLab": [
+    {
+      "name": "Personal RAG Assistant",
+      "status": "implemented",
+      "description": "Answers questions about me using only this portfolio's content (BM25 retrieval + LangGraph)."
+    },
+    {
+      "name": "Recruiter Mode",
+      "status": "implemented",
+      "description": "Paste a job description; get a skill-match report with evidence from my projects."
+    },
+    {
+      "name": "Job Matching Agent",
+      "status": "implemented",
+      "description": "Same skill matcher exposed as a REST API and an MCP tool."
+    },
+    {
+      "name": "Resume Optimizer",
+      "status": "implemented",
+      "description": "Paste a job description → get what to emphasise, honest skill gaps, and a tailored summary from my real data. Suggestions only; nothing is sent anywhere."
+    },
+    {
+      "name": "Interview Prep Agent",
+      "status": "implemented",
+      "description": "Practice questions generated from my own projects, experience and AI topics."
+    },
+    {
+      "name": "GitHub Repo Analyzer",
+      "status": "implemented",
+      "description": "Reads my PUBLIC GitHub repositories (languages, stars, recent activity) straight from the GitHub API."
+    },
+    {
+      "name": "Career Strategy Agent",
+      "status": "implemented",
+      "description": "Role-fit scores (Full Stack, AI App, Agentic AI, Backend, Frontend) computed from my listed skills, with missing skills shown."
+    },
+    {
+      "name": "Portfolio Content Agent",
+      "status": "roadmap",
+      "description": "Planned: drafts content updates that only go live after my explicit approval."
+    }
+  ],
+  "ai": {
+    "disclaimer": "Answers come only from this portfolio's content. The assistant never sends emails, submits applications or edits anything."
+  },
+  "visuals": {
+    "about": "/covers/about.svg",
+    "experience": "/covers/experience.svg",
+    "aiLab": "/covers/ailab.svg",
+    "profile": "/profile.jpg"
+  },
+  "services": [
+    {
+      "n": "01",
+      "title": "Full Stack Development",
+      "desc": "End-to-end MERN applications — UI, API, database and deployment.",
+      "tags": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "n": "02",
+      "title": "Frontend & UI",
+      "desc": "Responsive, accessible interfaces built with React and Tailwind CSS.",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "HTML",
+        "CSS",
+        "TypeScript"
+      ]
+    },
+    {
+      "n": "03",
+      "title": "Backend & API Development",
+      "desc": "REST APIs with validation, rate limiting and Swagger documentation.",
+      "tags": [
+        "Node.js",
+        "Express.js",
+        "REST",
+        "Swagger",
+        "Postman"
+      ]
+    },
+    {
+      "n": "04",
+      "title": "Gen AI & RAG Apps",
+      "desc": "LLM-powered features: prompt engineering, retrieval-augmented generation, structured answers.",
+      "tags": [
+        "LLM APIs",
+        "Prompt Engineering",
+        "RAG"
+      ]
+    },
+    {
+      "n": "05",
+      "title": "Agentic AI",
+      "desc": "Tool-calling agents and multi-agent workflows with LangGraph and MCP.",
+      "tags": [
+        "LangGraph",
+        "LangChain",
+        "MCP",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "n": "06",
+      "title": "DevOps & Deployment",
+      "desc": "Git workflows, Docker, CI/CD and hosting on Render and Netlify.",
+      "tags": [
+        "Git",
+        "Docker",
+        "CI/CD",
+        "Render",
+        "Netlify"
+      ]
+    }
+  ],
+  "statements": [
+    {
+      "word": "IMAGINE.",
+      "line": "Start with the problem. Find the possibility.",
+      "tag": "01 / A clear direction"
+    },
+    {
+      "word": "ENGINEER.",
+      "line": "MERN foundations, AI on top, tests underneath.",
+      "tag": "02 / Thoughtfully built"
+    },
+    {
+      "word": "LAUNCH.",
+      "line": "Docker, CI/CD and cloud — shipped, not just demoed.",
+      "tag": "03 / Out in the world"
+    }
+  ],
+  "journeyStats": [
+    {
+      "n": 3,
+      "suffix": "+ yrs",
+      "label": "professional experience"
+    },
+    {
+      "n": 5,
+      "suffix": "",
+      "label": "certifications"
+    },
+    {
+      "n": 4,
+      "suffix": "",
+      "label": "AI-powered projects"
+    },
+    {
+      "n": 7.39,
+      "suffix": "",
+      "label": "CGPA / 10",
+      "dec": 2
+    }
+  ],
+  "credentials": {
+    "title": "Credentials.",
+    "eyebrow": "Licenses and certifications from industry virtual experiences",
+    "intro": "Verified programs from JPMorgan Chase, Accenture, HP, the Government of India (MeitY) and Infosys Springboard, covering software engineering, secure development, REST services, data visualisation and web development."
+  }
+}

@@ -1,0 +1,79 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { portfolio as P } from './lib/data.js';
+import { Icon, Sunburst, askAI } from './components/ui.jsx';
+import AIPanel from './components/AIPanel.jsx';
+import AILab from './components/AILab.jsx';
+import Overview from './views/Overview.jsx';
+import About from './views/About.jsx';
+import Projects from './views/Projects.jsx';
+import Experience from './views/Experience.jsx';
+import Certificates from './views/Certificates.jsx';
+import Skills from './views/Skills.jsx';
+import Contact from './views/Contact.jsx';
+
+const NAV = [
+  ['overview', 'Overview', 'grid', 'Overview', 'Selected projects and what I am building.'],
+  ['about', 'About', 'user', 'About me', 'Who I am and where I am based.'],
+  ['projects', 'Projects', 'folder', 'Your projects', 'AI-powered and full-stack builds — real code, honest status.'],
+  ['experience', 'Experience', 'briefcase', 'Experience & education', 'Full-stack AI work, internships and degree.'],
+  ['certificates', 'Certificates', 'award', 'Credentials', 'Licenses and certifications from industry programs.'],
+  ['skills', 'Skills', 'cpu', 'Skills graph', 'Every skill, and the project that proves it.'],
+  ['ai-lab', 'AI Lab', 'spark', 'AI lab', 'Gen AI, RAG, agentic tools and MCP — running on my real data.'],
+  ['contact', 'Contact', 'mail', 'Contact', 'Based in Abu Dhabi and looking for roles in the UAE.'],
+];
+const IDS = NAV.map((n) => n[0]);
+const read = () => { const h = location.hash.replace(/^#\/?/, ''); return IDS.includes(h) ? h : 'overview'; };
+
+const SUGG = () => {
+  const out = NAV.map(([id, l, ic]) => ({ k: 'p' + id, label: l, hint: 'Page', ic, run: (go) => go(id) }));
+  P.projects.forEach((p) => out.push({ k: 'j' + p.slug, label: p.name, hint: 'Project', ic: 'code', run: (go) => { go('projects'); setTimeout(() => dispatchEvent(new CustomEvent('open-project', { detail: p.slug })), 60); } }));
+  P.skills.forEach((s) => out.push({ k: 's' + s.category, label: s.category, hint: 'Skills', ic: 'spark', run: (go) => go('skills') }));
+  return out;
+};
+const ALL = SUGG();
+
+export default function App() {
+  const [view, setView] = useState(read), [q, setQ] = useState('');
+  const search = useRef(), [open, setOpen] = useState(false);
+  useEffect(() => { const f = () => { setView(read()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.current?.focus(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
+  const go = (id) => { location.hash = '/' + id; };
+  const cur = NAV.find((n) => n[0] === view);
+  useEffect(() => { document.title = `${cur[1]} · ${P.profile.name}`; }, [cur]);
+  const t0 = q.trim().toLowerCase();
+  const list = (t0 ? ALL.filter((s) => s.label.toLowerCase().includes(t0)).slice(0, 5) : ALL.slice(0, 5)).concat(t0 ? [{ k: 'ask', label: 'Ask AI: ' + q.trim(), hint: 'AI', ic: 'spark', run: () => askAI(q.trim()) }] : []);
+  const pick = (s) => { s.run(go); setQ(''); setOpen(false); search.current?.blur(); };
+  const submit = (e) => {
+    e.preventDefault(); const t = q.trim(); if (!t) return;
+    const hit = NAV.find((n) => n[1].toLowerCase() === t.toLowerCase() || n[0] === t.toLowerCase());
+    if (hit) go(hit[0]); else askAI(t);
+    setQ('');
+  };
+  const View = { overview: <Overview go={go} />, about: <About />, projects: <Projects />, experience: <Experience />, certificates: <Certificates />, skills: <Skills />, 'ai-lab': <AILab />, contact: <Contact /> }[view];
+  return (
+    <div className="app">
+      <header className="top">
+        <button className="brand" onClick={() => go('overview')} aria-label="Go to overview"><img src="/img/sr-logo.png" alt="SR" /></button>
+        <div className="greet"><span className="gt-ic"><Icon n={cur[2]} size={18} /></span><AnimatePresence mode="wait" initial={false}><motion.div key={cur[0]} className="gt-tx" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .28 }}><h1>{cur[3]}</h1><p>{cur[4]}</p></motion.div></AnimatePresence></div>
+        <form className="search" onSubmit={submit} role="search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+          <input ref={search} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)} autoComplete="off" placeholder="Search or ask Ahmad's AI…" aria-label="Search or ask the AI" maxLength={300} />
+          <kbd className="mono">Ctrl K</kbd>
+          <button className="sbtn" aria-label="Ask"><Icon n="search" size={16} /></button>
+          {open && <ul className="sugg" role="listbox">{list.map((s) => <li key={s.k}><button type="button" role="option" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}><Icon n={s.ic} size={15} /><span>{s.label}</span><em className="mono">{s.hint}</em></button></li>)}</ul>}
+        </form>
+        <a className="rbtn" href={P.contact.resume.value} download aria-label="Download resume" title="Download resume"><Icon n="download" size={18} /></a>
+        <a className="rbtn" href={P.contact.github.value} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><img src="/img/brands/github.svg" alt="" className="rb-gh" /></a>
+      </header>
+      <nav className="rail" aria-label="Sections">
+        {NAV.map(([id, label, ic]) => <button key={id} className={view === id ? 'on' : ''} onClick={() => go(id)} aria-label={label} aria-current={view === id ? 'page' : undefined}>{view === id && <motion.i layoutId="navpill" className="npill" transition={{ type: 'spring', stiffness: 420, damping: 24, mass: .8 }} />}<Icon n={ic} size={19} /><span className="tip">{label}</span></button>)}
+        <img className="rail-av" src="/img/cut2.webp" alt="" />
+      </nav>
+      <main className="main">
+        <AnimatePresence mode="wait"><motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .28 }}>{View}</motion.div></AnimatePresence>
+        <footer className="foot mono tiny">© {new Date().getFullYear()} {P.profile.name}</footer>
+      </main>
+      <AIPanel />
+    </div>
+  );
+}

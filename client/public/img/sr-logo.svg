@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 1320 640">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8326e"/><stop offset=".42" stop-color="#a3262c"/><stop offset="1" stop-color="#c9585a"/></linearGradient>
+<linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="150" y1="650" x2="1400" y2="230"><stop offset="0" stop-color="#e640b4"/><stop offset=".45" stop-color="#d63a4c"/><stop offset=".78" stop-color="#7a6ad8"/><stop offset="1" stop-color="#37a2ff"/></linearGradient>
+<linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="800" y1="270" x2="1240" y2="720"><stop offset="0" stop-color="#b03a3a"/><stop offset=".55" stop-color="#a02d33"/><stop offset="1" stop-color="#c9606a"/></linearGradient>
+<linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="290" y1="300" x2="820" y2="672"><stop offset="0" stop-color="#c0306f"/><stop offset=".35" stop-color="#9c2430"/><stop offset=".8" stop-color="#a5303a"/><stop offset="1" stop-color="#b8348c"/></linearGradient>
+<path id="sw" d="M300,490 C170,600 120,690 190,740 C260,785 520,780 760,690 C1000,600 1250,470 1350,330 C1420,235 1410,170 1330,145 C1230,115 1050,150 890,235 C1050,175 1250,150 1330,185 C1390,215 1360,290 1280,360 C1150,470 950,570 760,640 C560,705 340,740 260,725 C190,710 180,640 300,490Z"/>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+<rect width="1600" height="900" fill="#fff"/>
+<use href="#sw" fill="#000" stroke="#000" stroke-width="26" stroke-linejoin="round"/>
+</mask>
+</defs>
+<g>
+<g mask="url(#m)">
+<path fill="url(#gS)" d="M750,272 H425 C340,272 298,320 298,395 C298,455 335,500 400,500 H610 C640,500 662,520 662,555 C662,585 640,598 610,598 H372 L290,672 H620 C740,672 820,620 820,545 C820,470 760,420 680,420 H435 A35,35 0 0 1 435,350 H668 Z"/>
+<path fill="url(#gr)" d="M790,272 H1095 C1165,272 1215,320 1215,388 C1215,455 1160,505 1090,525 L1040,538 L1245,722 H1065 L935,590 L800,440 H1078 A42,42 0 0 0 1078,355 H705 Z"/>
+</g>
+<use href="#sw" fill="url(#gs)"/>
+</g></svg>
