@@ -12,6 +12,14 @@ const GLYPH = {
   'Tool Calling': 'M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.3-.7-.7-2.3z',
   'Multi-Agent Systems': 'M12 4a2.5 2.5 0 1 0 0 .01M5 17a2.5 2.5 0 1 0 0 .01M19 17a2.5 2.5 0 1 0 0 .01M12 9v3M12 12l-6 3.5M12 12l6 3.5',
 };
+function Mark({ name }) {
+  const br = BRAND[name], gl = GLYPH[name];
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26">
+      {br ? <path d={br.p} fill={br.h === 'FFFFFF' ? '#23262b' : '#' + br.h} /> : <path d={gl || 'M4 12h16M12 4v16'} fill="none" stroke="#7a5c24" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />}
+    </svg>
+  );
+}
 const useCompact = () => {
   const q = '(max-width:700px)';
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
@@ -70,6 +78,7 @@ export default function Skills() {
   const order = [...FIRST.map((n) => cats.find((c) => c.category === n)).filter(Boolean), ...cats.filter((c) => !FIRST.includes(c.category))];
   return (
     <div className="grid12">
+      <header className="m-head m-only c12"><h2>My toolkit,<span> from prompt to production.</span></h2></header>
       <div className="card c12 constel-card">
         <div className="cc-side"><div className="eyebrow">Every link is a real project</div>
           <p className="lead">Hover a project or tap a skill to trace the connections.</p>
@@ -79,11 +88,11 @@ export default function Skills() {
       </div>
       <div className="c12 bento">
         {order.map((c, i) => { const pv = c.items.filter((x) => ev(x.name).length).length, pct = Math.round((pv / c.items.length) * 100); return (
-          <motion.section key={c.category} className={`card bt ${i < 2 ? 'bt-hero' : ''}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: .5, delay: (i % 3) * .06 }}>
+          <motion.section key={c.category} style={{ '--i': i }} className={`card bt ${i < 2 ? 'bt-hero' : ''}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: .5, delay: (i % 3) * .06 }}>
             <header><h4>{c.category}</h4><span className="bt-m mono">{pv}/{c.items.length} in projects</span></header>
             <div className="bt-bar"><motion.i initial={{ width: 0 }} whileInView={{ width: pct + '%' }} viewport={{ once: true }} transition={{ duration: 1, ease: [.2, .7, .2, 1] }} /></div>
             <div className="chips">{c.items.map((x) => { const e = ev(x.name); return (
-              <button key={x.name} className={`sk ${e.length ? 'proven' : ''}`} aria-pressed={sel === x.name} onClick={() => setSel(sel === x.name ? null : x.name)}>{x.name}<span className="pips">{e.map((p) => <i key={p.name} style={{ background: tone(p).c }} />)}</span></button>); })}</div>
+              <button key={x.name} className={`sk ${e.length ? 'proven' : ''}`} aria-pressed={sel === x.name} onClick={() => setSel(sel === x.name ? null : x.name)}><span className="sk-mk" aria-hidden="true"><Mark name={x.name} /></span><span className="sk-n">{x.name}</span><span className="pips">{e.map((p) => <i key={p.name} style={{ background: tone(p).c }} />)}</span></button>); })}</div>
           </motion.section>); })}
       </div>
       <p className="note c12">A dot means a featured project uses the skill. Skills without a dot are listed honestly: no featured project demonstrates them yet.</p>

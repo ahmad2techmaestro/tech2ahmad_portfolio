@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
 import { Icon, Ring, LinkBtn, TBD, askAI, tone, Count, Cover } from '../components/ui.jsx';
 import Showcase from '../components/Showcase.jsx';
+import ProjectStack from '../components/ProjectStack.jsx';
+import useMobile from '../lib/useMobile.js';
 
 const GROUPS = [
   ['Frontend', /^(react|redux|vite|tailwind|typescript|next|tanstack|framer|maplibre|html|css|javascript|zustand|three)/i],
@@ -42,7 +44,7 @@ function Modal({ p, close }) {
 }
 
 export default function Projects() {
-  const [open, setOpen] = useState(null), [cat, setCat] = useState('All'), [q, setQ] = useState('');
+  const [open, setOpen] = useState(null), [cat, setCat] = useState('All'), [q, setQ] = useState(''), mobile = useMobile();
   useEffect(() => { const f = (e) => { const x = P.projects.find((p) => p.slug === e.detail); if (x) setOpen(x); }; addEventListener('open-project', f); return () => removeEventListener('open-project', f); }, []);
   const cats = ['All', ...new Set(P.projects.map((p) => p.category || 'Other'))];
   const list = P.projects.filter((p) => (cat === 'All' || (p.category || 'Other') === cat) && (!q.trim() || (p.name + ' ' + p.tagline + ' ' + p.stack.join(' ')).toLowerCase().includes(q.trim().toLowerCase())));
@@ -53,7 +55,7 @@ export default function Projects() {
       <div className="c12 pfilter"><div className="tabs" role="tablist" aria-label="Project category">{cats.map((c) => <button key={c} className="tab" aria-pressed={cat === c} onClick={() => setCat(c)}>{c} <span className="mono">{c === 'All' ? P.projects.length : P.projects.filter((p) => (p.category || 'Other') === c).length}</span></button>)}</div>
         <input className="pq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter by name or tech…" aria-label="Filter projects" /></div>
       {list.length === 0 && <p className="note c12">No project matches that filter.</p>}
-      {list.length > 0 && <Showcase items={list} onOpen={setOpen} />}
+      {list.length > 0 && (mobile ? <ProjectStack items={list} onOpen={setOpen} /> : <Showcase items={list} onOpen={setOpen} />)}
       <AnimatePresence>{open && <Modal p={open} close={() => setOpen(null)} />}</AnimatePresence>
     </div>
   );

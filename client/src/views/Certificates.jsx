@@ -2,12 +2,26 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
 import { Icon, Count } from '../components/ui.jsx';
+import useMobile from '../lib/useMobile.js';
 
 export default function Certificates() {
-  const C = P.certifications, [sel, setSel] = useState(0), [zoom, setZoom] = useState(false);
+  const C = P.certifications, [sel, setSel] = useState(0), [zoom, setZoom] = useState(false), mobile = useMobile();
   const c = C[sel];
   useEffect(() => { const k = (e) => { if (e.key === 'Escape') setZoom(false); if (e.key === 'ArrowRight') setSel((s) => (s + 1) % C.length); if (e.key === 'ArrowLeft') setSel((s) => (s - 1 + C.length) % C.length); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [C.length]);
   const issuers = new Set(C.map((x) => x.issuer.split('×')[0].split(',')[0].trim())).size;
+  if (mobile) return (
+    <div className="cstack">
+      <header className="m-head"><h2>Credentials,<span> earned and verified.</span></h2><p>{P.credentials.intro}</p></header>
+      {C.map((x, i) => (
+        <button key={x.image} className="cs-card" style={{ '--i': i }} onClick={() => { setSel(i); setZoom(true); }} aria-label={`Enlarge ${x.name}`}>
+          <span className="cs-top"><span className="cs-iss">{x.issuer.split('×')[0].split(',')[0].trim()}</span><span className="cs-date">{x.date}</span></span>
+          <span className="cs-img"><img src={x.image} alt={`${x.name} certificate`} loading={i < 2 ? 'eager' : 'lazy'} /></span>
+          <span className="cs-name">{x.name}</span>
+          <span className="cs-foot"><span className="cs-sk">{x.skills.slice(0, 3).map((t) => <i key={t}>{t}</i>)}</span><span className="cs-go"><Icon n="arrow" size={17} /></span></span>
+        </button>))}
+      {zoom && <div className="overlay" onClick={() => setZoom(false)}><div className="lightbox" role="dialog" aria-label={c.name} onClick={(e) => e.stopPropagation()}><img src={c.image} alt={`${c.name} certificate`} /><button className="btn" onClick={() => setZoom(false)}>Close</button></div></div>}
+    </div>
+  );
   return (
     <div className="grid12">
       <div className="card c7 certview">
