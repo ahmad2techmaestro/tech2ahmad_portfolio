@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
 import ResumeBtn from '../components/ResumeBtn.jsx';
 import AIMark from '../components/AIMark.jsx';
 import { Icon, Count, Ring, askAI, tone, Cover } from '../components/ui.jsx';
+import useMobile from '../lib/useMobile.js';
+import useStack from '../lib/useStack.js';
 
 function Clock() {
   const f = () => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' }).format(new Date());
@@ -35,6 +37,8 @@ function HeroCard({ go }) {
 }
 
 export default function Overview({ go }) {
+  const mobile = useMobile(), root = useRef(null);
+  useStack(root, mobile ? '.pmini' : '.__none', 88, 10);
   const featured = (P.projects.filter((p) => p.featured).length ? P.projects.filter((p) => p.featured) : P.projects).slice(0, 3);
   const proven = P.skills.flatMap((c) => c.items).filter((i) => P.projects.some((p) => p.evidence.includes(i.name))).length;
   const total = P.skills.reduce((n, c) => n + c.items.length, 0);
@@ -45,7 +49,7 @@ export default function Overview({ go }) {
     { ic: 'briefcase', l: 'Professional experience', n: xp.n, suffix: xp.suffix, s: 'CitiusTech · NullClass · Edunet × AICTE', to: 'experience' },
   ];
   return (
-    <div className="grid12">
+    <div className="grid12" ref={root}>
       <HeroCard go={go} />
 
       <div className="ov-ask c12">
@@ -60,7 +64,7 @@ export default function Overview({ go }) {
           <span className="ok-l">{k.l}</span><span className="ok-s">{k.s}</span>
         </motion.button>))}
 
-      <div className="sec-h c12"><h2>Featured projects</h2><button className="link" onClick={() => go('projects')}>View all {P.projects.length} <Icon n="arrow" size={14} /></button></div>
+      <div className="sec-h c12"><h2>Featured projects<span className="m-only"> built to ship.</span></h2><button className="link" onClick={() => go('projects')}>View all {P.projects.length} <Icon n="arrow" size={14} /></button></div>
       {featured.map((p, i) => { const t = tone(p); return (
         <motion.button key={p.slug} className="card pmini c4" style={{ '--tone': t.c, '--tbg': t.bg }} onClick={() => go('projects')} whileHover={{ y: -5 }} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 + i * .08 }}>
           <div className="pm-media"><Cover p={p} /></div>
