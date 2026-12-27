@@ -1251,3 +1251,27 @@ body::after{display:none}
   .hero-card .giant{z-index:4!important}
   .hero-card .hc-photo{height:410px!important;bottom:84px!important;right:-6%!important}
 }
+
+/* ===== v59 · phone hero as a clean flow layout (no overlaps, any screen height) ===== */
+@media(max-width:700px){
+  .hero-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important;min-height:0!important;padding:18px 18px 14px!important;gap:0!important;overflow:hidden}
+  .hero-card .hc-top,.hero-card .giant,.hero-card .hc-left,.hero-card .hc-photo,.hero-card .hc-right{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+  .hero-card .hc-float{display:none!important}
+  .hero-card .hc-top{order:1;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin:0 0 20px!important}
+  .hero-card .giant{order:2;display:block!important;font-size:clamp(50px,15.4vw,66px)!important;line-height:.92!important;margin:0!important;width:auto!important;max-width:100%}
+  .hero-card .giant span{display:block!important}
+  .hero-card .hc-left{order:3;max-width:none!important;margin:18px 0 0!important}
+  .hero-card .hc-title{display:flex!important;flex-direction:column;gap:3px}
+  .hero-card .hc-title span:first-child{font-size:22px!important;white-space:nowrap}
+  .hero-card .hc-title .t2{font-size:17px!important}
+  .hero-card .hc-photo{order:4;display:block;width:min(86%,330px)!important;height:auto!important;max-width:none!important;margin:6px auto 0!important;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%);filter:none!important}
+  .hero-card .hc-right{order:5;margin:-96px 0 0!important;padding:16px!important;border-radius:26px!important;z-index:4}
+  .hero-card .hc-right .hc-list{display:none!important}
+}
+@media(max-width:700px){
+  .hero-card .giant{font-size:clamp(46px,14vw,60px)!important}
+  .hero-card .hc-top{margin-bottom:14px!important}
+  .hero-card .hc-left{margin-top:14px!important}
+  .hero-card .hc-photo{width:min(72%,280px)!important;margin-top:2px!important}
+  .hero-card .hc-right{margin-top:-84px!important}
+}
