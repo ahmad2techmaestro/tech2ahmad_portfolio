@@ -1,21 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
 import { Icon, Count } from '../components/ui.jsx';
 import useMobile from '../lib/useMobile.js';
+import useStack from '../lib/useStack.js';
 
 export default function Certificates() {
   const C = P.certifications, [sel, setSel] = useState(0), [zoom, setZoom] = useState(false), mobile = useMobile();
-  const c = C[sel];
+  const c = C[sel], stackRef = useRef(null);
+  useStack(stackRef, '.cs-card', 88, 10);
   useEffect(() => { const k = (e) => { if (e.key === 'Escape') setZoom(false); if (e.key === 'ArrowRight') setSel((s) => (s + 1) % C.length); if (e.key === 'ArrowLeft') setSel((s) => (s - 1 + C.length) % C.length); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [C.length]);
   const issuers = new Set(C.map((x) => x.issuer.split('×')[0].split(',')[0].trim())).size;
   if (mobile) return (
-    <div className="cstack">
-      <header className="m-head"><h2>Credentials,<span> earned and verified.</span></h2><p>{P.credentials.intro}</p></header>
+    <div className="cstack" ref={stackRef}>
+      <header className="m-head"><h2>Credentials,<span> earned and verified.</span></h2><p>{C.length} certificates from industry programs. Tap one to view it full size.</p></header>
       {C.map((x, i) => (
-        <button key={x.image} className="cs-card" style={{ '--i': i }} onClick={() => { setSel(i); setZoom(true); }} aria-label={`Enlarge ${x.name}`}>
-          <span className="cs-top"><span className="cs-iss">{x.issuer.split('×')[0].split(',')[0].trim()}</span><span className="cs-date">{x.date}</span></span>
-          <span className="cs-img"><img src={x.image} alt={`${x.name} certificate`} loading={i < 2 ? 'eager' : 'lazy'} /></span>
+        <button key={x.image} className="cs-card" style={{ '--i': i, '--ac': x.accent || '#7a5c24' }} onClick={() => { setSel(i); setZoom(true); }} aria-label={`Enlarge ${x.name}`}>
+          <span className="cs-top"><span className="cs-iss"><i />{x.issuer.split('×')[0].split(',')[0].trim()}</span><span className="cs-date">{x.date}</span></span>
+          <span className="cs-img"><img src={x.image} alt={`${x.name} certificate`} loading={i < 2 ? 'eager' : 'lazy'} /><span className="cs-zoom"><Icon n="arrow" size={14} />View</span></span>
           <span className="cs-name">{x.name}</span>
           <span className="cs-foot"><span className="cs-sk">{x.skills.slice(0, 3).map((t) => <i key={t}>{t}</i>)}</span><span className="cs-go"><Icon n="arrow" size={17} /></span></span>
         </button>))}
