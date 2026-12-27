@@ -26,7 +26,6 @@ export default function ProjectStack({ items, onOpen }) {
           <span className="ps-media">
             <Reel p={p} i={i} />
             <span className="ps-cat">{p.category}{p.year ? ` · ${p.year}` : ''}</span>
-            {p.video && <span className="ps-rec"><i />Screen recording</span>}
           </span>
           <span className="ps-row"><span className="ps-t"><em>{p.name}</em><small>{p.tagline}</small></span><span className="ps-go"><Icon n="arrow" size={18} /></span></span>
           <span className="ps-hud">{p.highlights.slice(0, 3).map(([n, l]) => <span key={l}><b>{n}</b>{l}</span>)}</span>
