@@ -24,7 +24,7 @@ function Modal({ p, close }) {
       <motion.div className="modal" role="dialog" aria-label={p.name} style={{ '--tone': t.c, '--tbg': t.bg }} onClick={(e) => e.stopPropagation()} {...(mobile ? { initial: { y: '100%' }, animate: { y: 0 }, exit: { y: '100%' }, transition: { type: 'spring', damping: 32, stiffness: 320 }, drag: 'y', dragControls: dc, dragListener: false, dragConstraints: { top: 0, bottom: 0 }, dragElastic: { top: 0, bottom: .5 }, onDragEnd: (_, i) => { if (i.offset.y > 110 || i.velocity.y > 600) close(); } } : { initial: { y: 30, scale: .97 }, animate: { y: 0, scale: 1 }, exit: { y: 20, opacity: 0 } })}>
         <div className="m-grab" onPointerDown={(e) => dc.start(e)}><i /></div>
         <button className="rbtn sm mclose" onClick={close} aria-label="Close"><Icon n="close" size={16} /></button>
-        <div className="m-media">{p.video ? <video src={p.video} poster={p.cover} controls muted loop playsInline autoPlay /> : <Cover p={p} />}{p.video && p.videoNote && <p className="m-note">{p.videoNote}</p>}</div>
+        <div className="m-media">{p.video ? <video src={p.video} poster={p.cover} controls muted loop playsInline autoPlay /> : <Cover p={p} />}</div>
         <div className="m-body">
           <div className="eyebrow" style={{ color: t.c }}>{p.tagline}</div>
           <h2>{p.name}</h2>
