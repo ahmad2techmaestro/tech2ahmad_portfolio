@@ -12,6 +12,7 @@ import Experience from './views/Experience.jsx';
 import Certificates from './views/Certificates.jsx';
 import Skills from './views/Skills.jsx';
 import Contact from './views/Contact.jsx';
+import useMobile from './lib/useMobile.js';
 
 const NAV = [
   ['overview', 'Overview', 'grid', 'Overview', 'Selected projects and what I am building.'],
@@ -37,9 +38,19 @@ const ALL = SUGG();
 export default function App() {
   const [view, setView] = useState(read), [q, setQ] = useState('');
   const search = useRef(), [open, setOpen] = useState(false);
-  useEffect(() => { const f = () => { setView(read()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  const mobile = useMobile();
+  const toSec = (id, smooth = true) => { const el = document.getElementById('sec-' + id); if (!el) return; const y = el.getBoundingClientRect().top + scrollY - 76; scrollTo({ top: Math.max(0, y), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+  useEffect(() => { const f = () => { const v = read(); setView(v); if (mobile) toSec(v); else scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, [mobile]);
+  // phone: one continuous scroll; the nav follows the section in view
+  useEffect(() => {
+    if (!mobile) return;
+    const first = read(); if (first !== 'overview') setTimeout(() => toSec(first, false), 350);
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const id = e.target.id.slice(4); setView(id); try { history.replaceState(null, '', '#/' + id); } catch (_) {} } }); }, { rootMargin: '-38% 0px -57% 0px' });
+    IDS.forEach((id) => { const el = document.getElementById('sec-' + id); el && io.observe(el); });
+    return () => io.disconnect();
+  }, [mobile]);
   useEffect(() => { const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.current?.focus(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
-  const go = (id) => { location.hash = '/' + id; };
+  const go = (id) => { if (mobile) { setView(id); toSec(id); try { history.replaceState(null, '', '#/' + id); } catch (_) {} } else location.hash = '/' + id; };
   const cur = NAV.find((n) => n[0] === view);
   useEffect(() => { document.title = `${cur[1]} · ${P.profile.name}`; }, [cur]);
   const t0 = q.trim().toLowerCase();
@@ -51,7 +62,8 @@ export default function App() {
     if (hit) go(hit[0]); else askAI(t);
     setQ('');
   };
-  const View = { overview: <Overview go={go} />, about: <About />, projects: <Projects />, experience: <Experience />, certificates: <Certificates />, skills: <Skills />, 'ai-lab': <AILab />, contact: <Contact /> }[view];
+  const VIEWS = { overview: <Overview go={go} />, about: <About />, projects: <Projects />, experience: <Experience />, certificates: <Certificates />, skills: <Skills />, 'ai-lab': <AILab />, contact: <Contact /> };
+  const View = VIEWS[view];
   return (
     <div className="app">
       <header className="top">
@@ -71,7 +83,9 @@ export default function App() {
         <img className="rail-av" src="/img/cut2.webp" alt="" />
       </nav>
       <main className="main">
-        <AnimatePresence mode="wait"><motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .28 }}>{View}</motion.div></AnimatePresence>
+        {mobile
+          ? NAV.map(([id, label, ic], i) => <section key={id} id={'sec-' + id} className="flow-sec">{i > 0 && <div className="flow-chap"><span><Icon n={ic} size={15} /></span>{label}<i /></div>}{VIEWS[id]}</section>)
+          : <AnimatePresence mode="wait"><motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .28 }}>{View}</motion.div></AnimatePresence>}
         <footer className="foot mono tiny">© {new Date().getFullYear()} {P.profile.name}</footer>
       </main>
       <AIPanel />

@@ -1295,3 +1295,13 @@ body::after{display:none}
   .ov-ask .oa-t b{color:#0b1220!important}.ov-ask .oa-t span{color:#6b6d72!important}
   .ov-ask .oa-chips button{background:#fff!important;color:#0b1220!important;border:1px solid rgba(11,18,32,.12)!important}
 }
+
+/* ===== v61 · phone: one continuous scroll, nav follows the section in view ===== */
+.flow-chap{display:none}
+@media(max-width:700px){
+  html{scroll-behavior:auto}
+  .flow-sec{display:block;margin:0 0 44px;scroll-margin-top:76px}
+  .flow-chap{display:flex;align-items:center;gap:10px;margin:0 4px 16px;font:600 13px/1 'Geist Variable',system-ui,sans-serif;letter-spacing:.02em;color:#6b6d72}
+  .flow-chap span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#0b1220;color:#fff}
+  .flow-chap i{flex:1;height:1px;background:linear-gradient(90deg,rgba(11,18,32,.22),transparent)}
+}
