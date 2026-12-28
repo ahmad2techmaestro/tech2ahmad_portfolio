@@ -45,7 +45,7 @@ export default function App() {
   useEffect(() => {
     if (!mobile) return;
     const first = read(); if (first !== 'overview') setTimeout(() => toSec(first, false), 350);
-    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const id = e.target.id.slice(4); setView(id); try { history.replaceState(null, '', '#/' + id); } catch (_) {} } }); }, { rootMargin: '-38% 0px -57% 0px' });
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const id = e.target.id.slice(4); setView((v) => { if (v !== id) { try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} } return id; }); try { history.replaceState(null, '', '#/' + id); } catch (_) {} } }); }, { rootMargin: '-38% 0px -57% 0px' });
     IDS.forEach((id) => { const el = document.getElementById('sec-' + id); el && io.observe(el); });
     return () => io.disconnect();
   }, [mobile]);
@@ -84,7 +84,12 @@ export default function App() {
       </nav>
       <main className="main">
         {mobile
-          ? NAV.map(([id, label, ic], i) => <section key={id} id={'sec-' + id} className="flow-sec">{i > 0 && <div className="flow-chap"><span><Icon n={ic} size={15} /></span>{label}<i /></div>}{VIEWS[id]}</section>)
+          ? NAV.map(([id, label, ic, title, sub], i) => <section key={id} id={'sec-' + id} className={'flow-sec pg-' + id}>{i > 0 && <motion.header className="flow-cover" initial="h" whileInView="s" viewport={{ once: false, margin: '-12% 0px -30% 0px' }} variants={{ h: {}, s: { transition: { staggerChildren: .09 } } }}>
+              <motion.span className="fc-row" variants={{ h: { opacity: 0, y: 18 }, s: { opacity: 1, y: 0 } }}><span className="fc-ic"><Icon n={ic} size={22} /></span><span className="fc-n">{i + 1} <i>/</i> {NAV.length}</span></motion.span>
+              <motion.h2 className="fc-t" variants={{ h: { opacity: 0, y: 34, filter: 'blur(8px)' }, s: { opacity: 1, y: 0, filter: 'blur(0px)' } }} transition={{ duration: .7, ease: [.2, .7, .2, 1] }}>{title}</motion.h2>
+              <motion.p className="fc-s" variants={{ h: { opacity: 0, y: 14 }, s: { opacity: 1, y: 0 } }}>{sub}</motion.p>
+              <motion.i className="fc-bar" variants={{ h: { scaleX: 0 }, s: { scaleX: 1 } }} transition={{ duration: .9, ease: [.2, .7, .2, 1] }} />
+            </motion.header>}{VIEWS[id]}</section>)
           : <AnimatePresence mode="wait"><motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .28 }}>{View}</motion.div></AnimatePresence>}
         <footer className="foot mono tiny">© {new Date().getFullYear()} {P.profile.name}</footer>
       </main>
