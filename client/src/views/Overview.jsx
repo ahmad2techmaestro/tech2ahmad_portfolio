@@ -24,7 +24,7 @@ function HeroCard({ go }) {
     <div className="card hero-card c12" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - .5); my.set((e.clientY - r.top) / r.height - .5); }} onMouseLeave={() => { mx.set(0); my.set(0); }}>
       <div className="hc-top"><span className="badge"><i className="dot" />{a.badge}</span><span className="hc-loc"><Icon n="pin" size={15} />{P.profile.location.value} · <b className="mono"><Clock /> GST</b></span></div>
       <motion.h1 className="giant" style={{ x: tx, y: ny }} aria-label={P.profile.name}>
-        {words.map((w, i) => <motion.span key={w + i} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: i * .1, ease: [.2, .7, .2, 1] }}>{w}</motion.span>)}
+        {words.map((w, i) => <em className="gw" key={w + i}>{[...w].map((ch, j) => <i className="gl" key={j} style={{ '--i': j + i * 5 }}>{ch}</i>)}</em>)}
       </motion.h1>
       <div className="hc-float" aria-hidden="true"><span className="f1">Gen AI</span><span className="f2">LangGraph</span><span className="f3">MERN</span><span className="f4">MCP</span></div>
       <motion.img className="hc-photo" src="/img/cut1.webp" alt={P.profile.name} style={{ x: px, rotateY: ry, rotateX: rx, transformPerspective: 900 }} initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }} />
