@@ -17,10 +17,10 @@ import useMobile from './lib/useMobile.js';
 const NAV = [
   ['overview', 'Overview', 'grid', 'Overview', 'Selected projects and what I am building.'],
   ['about', 'About', 'user', 'About me', 'Who I am and where I am based.'],
-  ['projects', 'Projects', 'folder', 'Your projects', 'AI-powered and full-stack builds — real code, honest status.'],
+  ['projects', 'Projects', 'folder', 'Projects', 'AI-powered and full-stack builds — real code, honest status.'],
   ['experience', 'Experience', 'briefcase', 'Experience & education', 'Full-stack AI work, internships and degree.'],
   ['certificates', 'Certificates', 'award', 'Credentials', 'Licenses and certifications from industry programs.'],
-  ['skills', 'Skills', 'cpu', 'Skills graph', 'Every skill, and the project that proves it.'],
+  ['skills', 'Skills', 'cpu', 'Skills', 'Every skill, and the project that proves it.'],
   ['ai-lab', 'AI Lab', 'spark', 'AI lab', 'Gen AI, RAG, agentic tools and MCP — running on my real data.'],
   ['contact', 'Contact', 'mail', 'Contact', 'Based in Abu Dhabi and looking for roles in the UAE.'],
 ];
