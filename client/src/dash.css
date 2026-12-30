@@ -1483,3 +1483,10 @@ body::after{display:none}
   .bento{gap:var(--s1)}
   .flow-sec{padding-block:var(--s3)}
 }
+
+/* ===== v67 · phone: clear 8-pt gap between page sheets (no touching, no overlap) ===== */
+@media(max-width:700px){
+  .flow-sec:not(.pg-overview){margin-top:var(--s4)!important;margin-bottom:0!important;padding-top:var(--s5)!important;padding-bottom:var(--s4)!important;border-radius:38px!important;box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 24px 48px -28px rgba(11,18,32,.35)!important}
+  .flow-sec.pg-overview{margin-bottom:0}
+  .flow-sec:last-of-type{margin-bottom:var(--s2)!important}
+}
