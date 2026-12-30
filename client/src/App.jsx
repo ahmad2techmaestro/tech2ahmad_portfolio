@@ -52,6 +52,13 @@ export default function App() {
   useEffect(() => { const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.current?.focus(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
   const go = (id) => { if (mobile) { setView(id); toSec(id); try { history.replaceState(null, '', '#/' + id); } catch (_) {} } else location.hash = '/' + id; };
   const cur = NAV.find((n) => n[0] === view);
+  useEffect(() => {
+    if (matchMedia('(hover:none)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const root = document.documentElement; let raf = 0, x = 0, y = 0;
+    const mv = (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(() => { raf = 0; root.style.setProperty('--lx', x + 'px'); root.style.setProperty('--ly', y + 'px'); }); };
+    addEventListener('pointermove', mv, { passive: true });
+    return () => removeEventListener('pointermove', mv);
+  }, []);
   useEffect(() => { document.title = `${cur[1]} · ${P.profile.name}`; }, [cur]);
   const t0 = q.trim().toLowerCase();
   const list = (t0 ? ALL.filter((s) => s.label.toLowerCase().includes(t0)).slice(0, 5) : ALL.slice(0, 5)).concat(t0 ? [{ k: 'ask', label: 'Ask AI: ' + q.trim(), hint: 'AI', ic: 'spark', run: () => askAI(q.trim()) }] : []);
@@ -66,6 +73,7 @@ export default function App() {
   const View = VIEWS[view];
   return (
     <div className="app">
+      <div className="ambient" aria-hidden="true"><i /><i /><i /><b /></div>
       <header className="top">
         <button className="brand" onClick={() => go('overview')} aria-label="Go to overview"><img src="/img/sr-logo.png" alt="SR" /></button>
         <div className="greet"><span className="gt-ic"><Icon n={cur[2]} size={18} /></span><AnimatePresence mode="wait" initial={false}><motion.div key={cur[0]} className="gt-tx" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .28 }}><h1>{cur[3]}</h1><p>{cur[4]}</p></motion.div></AnimatePresence></div>
