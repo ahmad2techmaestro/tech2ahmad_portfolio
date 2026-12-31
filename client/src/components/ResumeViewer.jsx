@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { portfolio as P } from '../lib/data.js';
 import { Icon } from './ui.jsx';
+import { playPrint } from '../lib/printSound.js';
 
 const FILE = 'Shah_Ahmad_Raza_Resume.pdf';
 const PAGES = ['/img/resume-1.webp', '/img/resume-2.webp'];
@@ -23,15 +24,19 @@ async function save(href) {
 function Printer({ step, status }) {
   return (
     <div className={`prt s${step}`} aria-hidden="true">
-      <div className="prt-back"><i className="prt-blank" /></div>
+      <div className="prt-back" />
       <div className="prt-body">
-        <div className="prt-top" />
-        <div className="prt-face">
+        <div className="prt-top"><i className="prt-slot" /></div>
+        <div className="prt-grill"><i /><i /><i /><i /><i /><i /></div>
+        <div className="prt-panel">
           <div className="prt-lcd"><span>{status}</span></div>
-          <div className="prt-led"><i /><i /></div>
-          <div className="prt-btn" />
+          <div className="prt-ctl">
+            <div className="prt-pad"><i /></div>
+            <div className="prt-leds"><i /><i /></div>
+            <div className="prt-pwr" />
+          </div>
         </div>
-        <div className="prt-slot" />
+        <div className="prt-cass"><i /></div>
         <div className="prt-foot"><i /><i /></div>
       </div>
     </div>
@@ -42,8 +47,10 @@ export default function ResumeViewer({ onClose }) {
   const href = P.contact.resume.value;
   // phase: view | print | done ; step 0 power-on, 1 page one, 2 page two, 3 presented
   const [phase, setPhase] = useState('view'), [step, setStep] = useState(0), [saved, setSaved] = useState(null), [front, setFront] = useState(0);
-  const timers = useRef([]), scroller = useRef(null);
-  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const timers = useRef([]), scroller = useRef(null), stopSnd = useRef(null);
+  const [sound, setSound] = useState(() => { try { return localStorage.getItem('rv-sound') !== 'off'; } catch { return true; } });
+  const toggleSound = () => { const v = !sound; setSound(v); try { localStorage.setItem('rv-sound', v ? 'on' : 'off'); } catch {} if (!v) stopSnd.current?.(); };
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; stopSnd.current?.(); stopSnd.current = null; };
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose();
     addEventListener('keydown', k);
@@ -54,6 +61,7 @@ export default function ResumeViewer({ onClose }) {
   const at = (ms, fn) => timers.current.push(setTimeout(fn, ms));
   const print = () => {
     clear(); setSaved(null); setFront(0); setStep(0); setPhase('print');
+    if (sound) stopSnd.current = playPrint();
     at(1300, () => setStep(1));
     at(3900, () => setStep(2));
     at(6500, async () => { setStep(3); setPhase('done'); setSaved(await save(href)); });
@@ -66,7 +74,10 @@ export default function ResumeViewer({ onClose }) {
       <div className="rv-ambient" aria-hidden="true"><i /><i /></div>
       <header className="rv-bar">
         <div className="rv-t"><b>Resume</b><span>Shah Ahmad Raza · 2 pages · A4</span></div>
-        <button className="rv-x" onClick={onClose} aria-label="Close resume"><Icon n="close" size={18} /></button>
+        <div className="rv-r">
+          <button className="rv-x" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Mute printer sound' : 'Unmute printer sound'}><Icon n={sound ? 'volume' : 'mute'} size={18} /></button>
+          <button className="rv-x" onClick={onClose} aria-label="Close resume"><Icon n="close" size={18} /></button>
+        </div>
       </header>
 
       {phase === 'view' ? (
