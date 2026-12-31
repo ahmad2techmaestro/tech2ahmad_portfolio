@@ -7,4 +7,6 @@ import '@fontsource-variable/fraunces/wght.css';
 import '@fontsource-variable/fraunces/wght-italic.css';
 import App from './App.jsx';
 import './dash.css';
+import { initTouchFx } from './lib/touchFx.js';
+initTouchFx();
 createRoot(document.getElementById('root')).render(<App />);

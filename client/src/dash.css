@@ -1570,3 +1570,15 @@ body::after{display:none}
 .rv-sheet.st-show.pos-back.n1{transform:translate(9%,-2%) rotate(4deg) scale(.98)}
 .rv-dl.ghost{background:rgba(255,255,255,.16)!important;color:#fff!important;opacity:1!important}
 .rv-dl.ghost svg{opacity:1}
+
+/* ===== v69 · premium touch colour ===== */
+:root{--touch:#c9a15a;--touch-soft:rgba(201,161,90,.32)}
+html{-webkit-tap-highlight-color:rgba(201,161,90,.18)}
+.tfx{position:fixed;z-index:3000;overflow:hidden;pointer-events:none;contain:strict}
+.tfx b{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(233,207,146,.55) 0,rgba(201,161,90,.38) 45%,rgba(201,161,90,0) 72%);animation:tfx .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes tfx{0%{transform:translate(-50%,-50%) scale(0);opacity:1}70%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+button,a[href],.btn,.rbtn,.tab,.chip{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .25s,filter .25s}
+button:active:not(:disabled),a[href]:active,.btn:active,.rbtn:active,.tab:active{transform:scale(.97)}
+.btn:active,.rbtn:active,.tab:active{box-shadow:0 0 0 3px var(--touch-soft)!important}
+button:focus-visible,a[href]:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--touch);outline-offset:3px;border-radius:inherit}
+@media(hover:hover){.btn:hover,.rbtn:hover{box-shadow:0 0 0 3px rgba(201,161,90,.18)}}
